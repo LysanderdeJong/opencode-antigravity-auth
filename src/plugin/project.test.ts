@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest"
 
-import { ensureProjectContext, invalidateProjectContextCache, loadManagedProject } from "./project"
-import type { OAuthAuthDetails } from "./types"
+import { ensureProjectContext, invalidateProjectContextCache, loadManagedProject } from "./project.js"
+import type { OAuthAuthDetails } from "./types.js"
 
 describe("project context resolution", () => {
   beforeEach(() => {
@@ -20,7 +20,8 @@ describe("project context resolution", () => {
     await loadManagedProject("access-token", "project-123")
 
     expect(fetchMock).toHaveBeenCalledTimes(1)
-    const init = fetchMock.mock.calls[0]?.[1] as RequestInit
+    const firstCall = fetchMock.mock.calls[0] as unknown as [RequestInfo | URL, RequestInit]
+    const init = firstCall[1]
     const body = JSON.parse(String(init.body)) as {
       metadata: {
         platform: string

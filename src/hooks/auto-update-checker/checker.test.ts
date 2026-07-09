@@ -26,17 +26,17 @@ describe("isLocalDevMode / getLocalDevPath", () => {
   });
 
   it("returns false when no config files exist", async () => {
-    const { isLocalDevMode } = await import("./checker");
+    const { isLocalDevMode } = await import("./checker.js");
     expect(isLocalDevMode("/some/project")).toBe(false);
   });
 
   it("returns null from getLocalDevPath when no config exists", async () => {
-    const { getLocalDevPath } = await import("./checker");
+    const { getLocalDevPath } = await import("./checker.js");
     expect(getLocalDevPath("/some/project")).toBeNull();
   });
 
   it("returns null when config has no matching file:// plugin entry", async () => {
-    const { getLocalDevPath } = await import("./checker");
+    const { getLocalDevPath } = await import("./checker.js");
     fsMock.existsSync.mockImplementation((p: string) =>
       p.endsWith("opencode.json"),
     );
@@ -47,7 +47,7 @@ describe("isLocalDevMode / getLocalDevPath", () => {
   });
 
   it("returns path when config contains a file:// entry for the package", async () => {
-    const { getLocalDevPath } = await import("./checker");
+    const { getLocalDevPath } = await import("./checker.js");
     fsMock.existsSync.mockImplementation((p: string) =>
       p.endsWith("opencode.json"),
     );
@@ -61,7 +61,7 @@ describe("isLocalDevMode / getLocalDevPath", () => {
   });
 
   it("handles JSONC config with comments and trailing commas", async () => {
-    const { getLocalDevPath } = await import("./checker");
+    const { getLocalDevPath } = await import("./checker.js");
     fsMock.existsSync.mockImplementation((p: string) =>
       p.endsWith("opencode.jsonc"),
     );
@@ -78,7 +78,7 @@ describe("isLocalDevMode / getLocalDevPath", () => {
   });
 
   it("returns null and does not throw when config file is malformed JSON", async () => {
-    const { getLocalDevPath } = await import("./checker");
+    const { getLocalDevPath } = await import("./checker.js");
     fsMock.existsSync.mockReturnValue(true);
     fsMock.readFileSync.mockReturnValue("{ not valid json !!!}");
     expect(() => getLocalDevPath("/project")).not.toThrow();
@@ -93,12 +93,12 @@ describe("findPluginEntry", () => {
   });
 
   it("returns null when no config files exist", async () => {
-    const { findPluginEntry } = await import("./checker");
+    const { findPluginEntry } = await import("./checker.js");
     expect(findPluginEntry("/project")).toBeNull();
   });
 
   it("returns entry with isPinned=false for bare package name", async () => {
-    const { findPluginEntry } = await import("./checker");
+    const { findPluginEntry } = await import("./checker.js");
     fsMock.existsSync.mockImplementation((p: string) => p.endsWith("opencode.json"));
     fsMock.readFileSync.mockReturnValue(
       JSON.stringify({ plugin: ["opencode-antigravity-auth"] }),
@@ -110,7 +110,7 @@ describe("findPluginEntry", () => {
   });
 
   it("returns entry with isPinned=true for versioned package", async () => {
-    const { findPluginEntry } = await import("./checker");
+    const { findPluginEntry } = await import("./checker.js");
     fsMock.existsSync.mockImplementation((p: string) => p.endsWith("opencode.json"));
     fsMock.readFileSync.mockReturnValue(
       JSON.stringify({ plugin: ["opencode-antigravity-auth@1.5.0"] }),
@@ -122,7 +122,7 @@ describe("findPluginEntry", () => {
   });
 
   it("returns isPinned=false for @latest entry", async () => {
-    const { findPluginEntry } = await import("./checker");
+    const { findPluginEntry } = await import("./checker.js");
     fsMock.existsSync.mockImplementation((p: string) => p.endsWith("opencode.json"));
     fsMock.readFileSync.mockReturnValue(
       JSON.stringify({ plugin: ["opencode-antigravity-auth@latest"] }),

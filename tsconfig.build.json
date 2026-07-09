@@ -6,7 +6,13 @@
     "declaration": true,
     "declarationMap": true,
     "sourceMap": true,
-    "allowImportingTsExtensions": false
+    "allowImportingTsExtensions": false,
+    // Emit real Node ESM: relative imports carry explicit .js extensions in
+    // source, so tsc emits runtime-correct specifiers verbatim (in both .js and
+    // .d.ts) with no post-processing. NodeNext also *enforces* the extensions,
+    // so a missing one becomes a build error instead of a broken runtime import.
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext"
   },
   "include": ["src/**/*.ts", "src/**/*.tsx", "index.ts"],
   "exclude": ["src/**/*.test.ts", "src/**/*.test.tsx", "src/**/*.spec.ts", "src/**/*.spec.tsx"]
