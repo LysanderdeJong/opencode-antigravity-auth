@@ -5,7 +5,7 @@ import {
   loadAccounts,
   type AccountMetadata,
   type AccountStorage,
-} from "./storage";
+} from "./storage.js";
 import { promises as fs } from "node:fs";
 import {
   existsSync,
@@ -441,7 +441,7 @@ describe("Storage Migration", () => {
     it("creates .gitignore when file does not exist", async () => {
       vi.mocked(fs.readFile).mockRejectedValue({ code: "ENOENT" });
 
-      const { ensureGitignore } = await import("./storage");
+      const { ensureGitignore } = await import("./storage.js");
       await ensureGitignore(configDir);
 
       expect(fs.writeFile).toHaveBeenCalled();
@@ -455,7 +455,7 @@ describe("Storage Migration", () => {
     it("appends missing entries to existing .gitignore", async () => {
       vi.mocked(fs.readFile).mockResolvedValue("existing-entry");
 
-      const { ensureGitignore } = await import("./storage");
+      const { ensureGitignore } = await import("./storage.js");
       await ensureGitignore(configDir);
 
       expect(fs.appendFile).toHaveBeenCalled();
@@ -475,7 +475,7 @@ describe("Storage Migration", () => {
       ].join("\n");
       vi.mocked(fs.readFile).mockResolvedValue(existing);
 
-      const { ensureGitignore } = await import("./storage");
+      const { ensureGitignore } = await import("./storage.js");
       await ensureGitignore(configDir);
 
       expect(fs.writeFile).not.toHaveBeenCalled();
@@ -485,7 +485,7 @@ describe("Storage Migration", () => {
     it("handles permission errors gracefully", async () => {
       vi.mocked(fs.readFile).mockRejectedValue({ code: "EACCES" });
 
-      const { ensureGitignore } = await import("./storage");
+      const { ensureGitignore } = await import("./storage.js");
       await expect(ensureGitignore(configDir)).resolves.not.toThrow();
 
       expect(fs.writeFile).not.toHaveBeenCalled();
@@ -503,7 +503,7 @@ describe("Storage Migration", () => {
     it("creates .gitignore when file does not exist", async () => {
       vi.mocked(existsSync).mockReturnValue(false);
 
-      const { ensureGitignoreSync } = await import("./storage");
+      const { ensureGitignoreSync } = await import("./storage.js");
       ensureGitignoreSync(configDir);
 
       expect(writeFileSync).toHaveBeenCalled();
@@ -518,7 +518,7 @@ describe("Storage Migration", () => {
       vi.mocked(existsSync).mockReturnValue(true);
       vi.mocked(readFileSync).mockReturnValue("existing-entry");
 
-      const { ensureGitignoreSync } = await import("./storage");
+      const { ensureGitignoreSync } = await import("./storage.js");
       ensureGitignoreSync(configDir);
 
       expect(appendFileSync).toHaveBeenCalled();
@@ -539,7 +539,7 @@ describe("Storage Migration", () => {
       ].join("\n");
       vi.mocked(readFileSync).mockReturnValue(existing);
 
-      const { ensureGitignoreSync } = await import("./storage");
+      const { ensureGitignoreSync } = await import("./storage.js");
       ensureGitignoreSync(configDir);
 
       expect(writeFileSync).not.toHaveBeenCalled();

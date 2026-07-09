@@ -27,8 +27,8 @@ No linter or formatter is configured. Style is enforced by convention (see below
 
 - `strict: true` with extra strictness: `noUncheckedIndexedAccess`, `noImplicitOverride`, `noFallthroughCasesInSwitch`
 - `verbatimModuleSyntax: true` — use `import type` for type-only imports
-- `target: ESNext`, `module: Preserve`, `moduleResolution: bundler`
-- `allowImportingTsExtensions: true` — use `.ts` extensions in imports
+- Typecheck config (`tsconfig.json`): `target: ESNext`, `module: Preserve`, `moduleResolution: bundler`
+- Build config (`tsconfig.build.json`): `module: NodeNext` / `moduleResolution: NodeNext`, so `tsc` emits runtime-correct Node ESM (explicit `.js` extensions) directly — no post-build rewriting
 - No path aliases — all imports are relative
 
 ## Code Style
@@ -36,7 +36,7 @@ No linter or formatter is configured. Style is enforced by convention (see below
 ### Imports
 - Use `import type { ... }` for type-only imports (enforced by `verbatimModuleSyntax`)
 - Named imports only — no default imports in src/
-- Relative paths with `.ts` extensions: `import { foo } from "./bar.ts"`
+- Relative imports must carry explicit `.js` extensions (Node ESM), spelling out directory barrels: `import { foo } from "./bar.js"`, `import { baz } from "./dir/index.js"`. The NodeNext build enforces this — a missing extension is a compile error.
 - Order: node builtins > external packages > local modules
 
 ### Exports

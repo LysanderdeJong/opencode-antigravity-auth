@@ -1,5 +1,5 @@
 import { beforeAll, describe, expect, it, vi } from "vitest";
-import type { HeaderStyle, ModelFamily } from "./accounts";
+import type { HeaderStyle, ModelFamily } from "./accounts.js";
 
 type ResolveQuotaFallbackHeaderStyle = (input: {
   family: ModelFamily;
@@ -33,7 +33,7 @@ beforeAll(async () => {
     tool: vi.fn(),
   }));
 
-  const { __testExports } = await import("../plugin");
+  const { __testExports } = await import("../plugin.js");
   resolveQuotaFallbackHeaderStyle = (__testExports as {
     resolveQuotaFallbackHeaderStyle?: ResolveQuotaFallbackHeaderStyle;
   }).resolveQuotaFallbackHeaderStyle;

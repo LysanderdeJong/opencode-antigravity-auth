@@ -1,17 +1,17 @@
-import { formatRefreshParts, parseRefreshParts } from "./auth";
-import { loadAccounts, saveAccounts, type AccountStorageV4, type AccountMetadataV3, type RateLimitStateV3, type ModelFamily, type HeaderStyle, type CooldownReason } from "./storage";
-import type { OAuthAuthDetails, RefreshParts } from "./types";
-import type { AccountSelectionStrategy } from "./config/schema";
-import { getHealthTracker, getTokenTracker, selectHybridAccount, type AccountWithMetrics } from "./rotation";
-import { generateFingerprint, updateFingerprintVersion, type Fingerprint, type FingerprintVersion, MAX_FINGERPRINT_HISTORY } from "./fingerprint";
-import type { QuotaGroup, QuotaGroupSummary } from "./quota";
-import { getModelFamily } from "./transform/model-resolver";
-import { debugLogToFile } from "./debug";
-import { formatAccountLabel } from "./logging-utils";
+import { formatRefreshParts, parseRefreshParts } from "./auth.js";
+import { loadAccounts, saveAccounts, type AccountStorageV4, type AccountMetadataV3, type RateLimitStateV3, type ModelFamily, type HeaderStyle, type CooldownReason } from "./storage.js";
+import type { OAuthAuthDetails, RefreshParts } from "./types.js";
+import type { AccountSelectionStrategy } from "./config/schema.js";
+import { getHealthTracker, getTokenTracker, selectHybridAccount, type AccountWithMetrics } from "./rotation.js";
+import { generateFingerprint, updateFingerprintVersion, type Fingerprint, type FingerprintVersion, MAX_FINGERPRINT_HISTORY } from "./fingerprint.js";
+import type { QuotaGroup, QuotaGroupSummary } from "./quota.js";
+import { getModelFamily } from "./transform/model-resolver.js";
+import { debugLogToFile } from "./debug.js";
+import { formatAccountLabel } from "./logging-utils.js";
 
 
-export type { ModelFamily, HeaderStyle, CooldownReason } from "./storage";
-export type { AccountSelectionStrategy } from "./config/schema";
+export type { ModelFamily, HeaderStyle, CooldownReason } from "./storage.js";
+export type { AccountSelectionStrategy } from "./config/schema.js";
 
 
 export type RateLimitReason = 
@@ -143,7 +143,7 @@ export interface ManagedAccount {
   /** Timestamp of last failure for TTL-based reset of consecutiveFailures */
   lastFailureTime?: number;
   /** Per-account device fingerprint for rate limit mitigation */
-  fingerprint?: import("./fingerprint").Fingerprint;
+  fingerprint?: import("./fingerprint.js").Fingerprint;
   /** History of previous fingerprints for this account */
   fingerprintHistory?: FingerprintVersion[];
   /** Cached quota data from last checkAccountsQuota() call */

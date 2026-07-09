@@ -13,8 +13,8 @@ import { dirname, join } from "node:path";
 import { homedir } from "node:os";
 import { randomBytes } from "node:crypto";
 import lockfile from "proper-lockfile";
-import type { HeaderStyle } from "../constants";
-import { createLogger } from "./logger";
+import type { HeaderStyle } from "../constants.js";
+import { createLogger } from "./logger.js";
 
 const log = createLogger("storage");
 
@@ -192,8 +192,8 @@ export interface AccountMetadataV3 {
   coolingDownUntil?: number;
   cooldownReason?: CooldownReason;
   /** Per-account device fingerprint for rate limit mitigation */
-  fingerprint?: import("./fingerprint").Fingerprint;
-  fingerprintHistory?: import("./fingerprint").FingerprintVersion[];
+  fingerprint?: import("./fingerprint.js").Fingerprint;
+  fingerprintHistory?: import("./fingerprint.js").FingerprintVersion[];
   /** Set when Google asks the user to verify this account before requests can continue. */
   verificationRequired?: boolean;
   verificationRequiredAt?: number;

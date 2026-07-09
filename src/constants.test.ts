@@ -3,7 +3,7 @@ import {
   GEMINI_CLI_HEADERS,
   getRandomizedHeaders,
   type HeaderSet,
-} from "./constants.ts"
+} from "./constants.js"
 
 describe("GEMINI_CLI_HEADERS", () => {
   it("matches Code Assist headers from opencode-gemini-auth", () => {
