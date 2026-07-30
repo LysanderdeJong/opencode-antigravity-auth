@@ -83,6 +83,9 @@ describe("request.ts", () => {
 
     it("returns false for other URLs", () => {
       expect(isGenerativeLanguageRequest("https://api.anthropic.com/v1/messages")).toBe(false);
+      expect(isGenerativeLanguageRequest("https://generativelanguage.googleapis.com.attacker.example/v1/models")).toBe(false);
+      expect(isGenerativeLanguageRequest("https://attacker.example/generativelanguage.googleapis.com/v1/models")).toBe(false);
+      expect(isGenerativeLanguageRequest("not a URL generativelanguage.googleapis.com")).toBe(false);
     });
 
     it("returns false for non-string inputs", () => {

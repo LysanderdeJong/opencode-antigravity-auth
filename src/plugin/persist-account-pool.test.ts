@@ -184,6 +184,9 @@ describe("loadAccounts", () => {
 describe("saveAccounts", () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    const error = new Error("ENOENT") as NodeJS.ErrnoException;
+    error.code = "ENOENT";
+    vi.mocked(fs.readFile).mockRejectedValue(error);
   });
 
   it("saves valid storage to disk", async () => {
@@ -193,8 +196,12 @@ describe("saveAccounts", () => {
     const storage = createMockStorage([createMockAccount()]);
     await storageModule.saveAccounts(storage);
 
-    expect(fs.writeFile).toHaveBeenCalledTimes(1);
-    const writtenContent = vi.mocked(fs.writeFile).mock.calls[0]?.[1];
+    const accountWrites = vi.mocked(fs.writeFile).mock.calls.filter((call) => {
+      const options = call[2];
+      return typeof options === "object" && options !== null && "mode" in options && options.mode === 0o600;
+    });
+    expect(accountWrites).toHaveLength(1);
+    const writtenContent = accountWrites[0]?.[1];
     expect(writtenContent).toBeDefined();
     const parsed = JSON.parse(writtenContent as string);
     expect(parsed.version).toBe(4);

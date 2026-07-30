@@ -725,7 +725,16 @@ const STREAM_ACTION = "streamGenerateContent";
  * Detects requests headed to the Google Generative Language API so we can intercept them.
  */
 export function isGenerativeLanguageRequest(input: RequestInfo): input is string {
-  return typeof input === "string" && input.includes("generativelanguage.googleapis.com");
+  if (typeof input !== "string") {
+    return false;
+  }
+
+  try {
+    const url = new URL(input);
+    return url.protocol === "https:" && url.hostname === "generativelanguage.googleapis.com";
+  } catch {
+    return false;
+  }
 }
 
 /**
