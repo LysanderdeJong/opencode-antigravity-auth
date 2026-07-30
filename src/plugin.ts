@@ -1348,16 +1348,36 @@ export const createAntigravityPlugin = (providerId: string) => async (
         return "Error: Not authenticated with Antigravity. Please run `opencode auth login` to authenticate.";
       }
 
-      let resolvedAuth = auth;
+      const refreshToken = parseRefreshParts(auth.refresh).refreshToken;
+      const matchingAccount = activeAccountManager
+        ?.getEnabledAccounts()
+        .find((account) => account.parts.refreshToken === refreshToken);
+      const searchAccount = activeAccountManager?.getCurrentAccountForFamily("gemini")
+        ?? matchingAccount
+        ?? activeAccountManager?.getEnabledAccounts()[0];
+      let resolvedAuth = searchAccount && activeAccountManager
+        ? activeAccountManager.toAuthDetails(searchAccount)
+        : auth;
+
+      if (searchAccount === matchingAccount) {
+        resolvedAuth = {
+          ...resolvedAuth,
+          access: auth.access,
+          expires: auth.expires,
+        };
+      }
 
       // Ensure we have a valid access token
-      let accessToken = auth.access;
-      if (!accessToken || accessTokenExpired(auth)) {
+      let accessToken = resolvedAuth.access;
+      if (!accessToken || accessTokenExpired(resolvedAuth)) {
         try {
-          const refreshed = await refreshAccessToken(auth, client, providerId);
+          const refreshed = await refreshAccessToken(resolvedAuth, client, providerId);
           accessToken = refreshed?.access;
           if (refreshed) {
             resolvedAuth = refreshed;
+            if (searchAccount && activeAccountManager) {
+              activeAccountManager.updateFromAuth(searchAccount, refreshed);
+            }
           }
         } catch (error) {
           return `Error: Failed to refresh access token: ${error instanceof Error ? error.message : String(error)}`;
@@ -1374,7 +1394,12 @@ export const createAntigravityPlugin = (providerId: string) => async (
           ...resolvedAuth,
           access: accessToken,
         });
+        resolvedAuth = projectContext.auth;
         projectId = projectContext.effectiveProjectId;
+        if (searchAccount && activeAccountManager) {
+          activeAccountManager.updateFromAuth(searchAccount, resolvedAuth);
+          activeAccountManager.requestSaveToDisk();
+        }
       } catch (error) {
         return `Error: Failed to resolve project context: ${error instanceof Error ? error.message : String(error)}`;
       }

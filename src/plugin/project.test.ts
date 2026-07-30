@@ -51,4 +51,18 @@ describe("project context resolution", () => {
     expect(result.effectiveProjectId).toBe("managed-123")
     expect(result.auth.refresh).toBe("refresh-token|project-123|managed-123")
   })
+
+  it("does not route through a shared fallback when no project can be resolved", async () => {
+    const auth: OAuthAuthDetails = {
+      type: "oauth",
+      refresh: "refresh-token|",
+      access: "access-token",
+      expires: Date.now() + 60_000,
+    }
+    global.fetch = vi.fn(async () => new Response("unavailable", { status: 503 })) as unknown as typeof fetch
+
+    const result = await ensureProjectContext(auth)
+
+    expect(result.effectiveProjectId).toBe("")
+  })
 })
